@@ -1,0 +1,67 @@
+{
+  "name": "cronexplain",
+  "displayName": "CronExplain - Cron Expression Explainer & Next Runs",
+  "description": "Explain cron expressions in plain English and preview upcoming runs locally in VS Code. Pro unlocks file-wide explain and .ics export.",
+  "version": "1.0.0",
+  "publisher": "tabulane",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tabulane/cronexplain.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tabulane/cronexplain/issues"
+  },
+  "icon": "images/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "keywords": ["cron", "crontab", "schedule", "explain", "next run", "ics", "calendar"],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "galleryBanner": { "color": "#1E2433", "theme": "dark" },
+  "scripts": {
+    "vscode:prepublish": "npm run bundle",
+    "compile": "tsc -p ./",
+    "bundle": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --target=node18",
+    "watch": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --target=node18 --watch --sourcemap",
+    "test": "npm run compile && node --test out/test/*.test.js",
+    "package": "vsce package --allow-missing-repository",
+    "publish:marketplace": "vsce publish --oidc --allow-missing-repository"
+  },
+  "contributes": {
+    "commands": [
+      { "command": "cronexplain.explainExpression", "title": "CronExplain: Explain Cron Expression" },
+      { "command": "cronexplain.explainFile", "title": "CronExplain: Explain All Expressions in File (Pro)" },
+      { "command": "cronexplain.exportIcs", "title": "CronExplain: Export Next Runs as .ics (Pro)" },
+      { "command": "cronexplain.openPurchasePage", "title": "CronExplain: Buy Pro License" },
+      { "command": "cronexplain.activateLicense", "title": "CronExplain: Activate License Key" },
+      { "command": "cronexplain.deactivateLicense", "title": "CronExplain: Deactivate License Key" },
+      { "command": "cronexplain.showLicenseStatus", "title": "CronExplain: Show License Status" }
+    ],
+    "configuration": {
+      "title": "CronExplain",
+      "properties": {
+        "cronexplain.purchaseUrl": {
+          "type": "string",
+          "default": "",
+          "description": "URL of the Gumroad product page. Set this before publishing."
+        },
+        "cronexplain.gumroadProductId": {
+          "type": "string",
+          "default": "",
+          "description": "Gumroad product_id from the License key block on the product Content tab."
+        }
+      }
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^4.1.0",
+    "esbuild": "^0.28.0",
+    "typescript": "^5.5.0"
+  },
+  "dependencies": {}
+}
