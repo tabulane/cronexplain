@@ -2,7 +2,7 @@
   "name": "cronexplain",
   "displayName": "CronExplain - Cron Expression Explainer & Next Runs",
   "description": "Explain cron expressions in plain English and preview upcoming runs locally in VS Code. Pro unlocks file-wide explain and .ics export.",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "publisher": "tabulane",
   "license": "MIT",
   "repository": {
@@ -16,11 +16,24 @@
   "engines": {
     "vscode": "^1.85.0"
   },
-  "categories": ["Other"],
-  "keywords": ["cron", "crontab", "schedule", "explain", "next run", "ics", "calendar"],
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "cron",
+    "crontab",
+    "schedule",
+    "explain",
+    "next run",
+    "ics",
+    "calendar"
+  ],
   "activationEvents": [],
   "main": "./dist/extension.js",
-  "galleryBanner": { "color": "#1E2433", "theme": "dark" },
+  "galleryBanner": {
+    "color": "#1E2433",
+    "theme": "dark"
+  },
   "scripts": {
     "vscode:prepublish": "npm run bundle",
     "compile": "tsc -p ./",
@@ -32,13 +45,34 @@
   },
   "contributes": {
     "commands": [
-      { "command": "cronexplain.explainExpression", "title": "CronExplain: Explain Cron Expression" },
-      { "command": "cronexplain.explainFile", "title": "CronExplain: Explain All Expressions in File (Pro)" },
-      { "command": "cronexplain.exportIcs", "title": "CronExplain: Export Next Runs as .ics (Pro)" },
-      { "command": "cronexplain.openPurchasePage", "title": "CronExplain: Buy Pro License" },
-      { "command": "cronexplain.activateLicense", "title": "CronExplain: Activate License Key" },
-      { "command": "cronexplain.deactivateLicense", "title": "CronExplain: Deactivate License Key" },
-      { "command": "cronexplain.showLicenseStatus", "title": "CronExplain: Show License Status" }
+      {
+        "command": "cronexplain.explainExpression",
+        "title": "CronExplain: Explain Cron Expression"
+      },
+      {
+        "command": "cronexplain.explainFile",
+        "title": "CronExplain: Explain All Expressions in File (Pro)"
+      },
+      {
+        "command": "cronexplain.exportIcs",
+        "title": "CronExplain: Export Next Runs as .ics (Pro)"
+      },
+      {
+        "command": "cronexplain.openPurchasePage",
+        "title": "CronExplain: Buy Pro License"
+      },
+      {
+        "command": "cronexplain.activateLicense",
+        "title": "CronExplain: Activate License Key"
+      },
+      {
+        "command": "cronexplain.deactivateLicense",
+        "title": "CronExplain: Deactivate License Key"
+      },
+      {
+        "command": "cronexplain.showLicenseStatus",
+        "title": "CronExplain: Show License Status"
+      }
     ],
     "configuration": {
       "title": "CronExplain",
@@ -52,6 +86,11 @@
           "type": "string",
           "default": "BlGruYrns6qddq5_5wH2-Q==",
           "description": "Gumroad product_id from the License key block on the product Content tab."
+        },
+        "cronexplain.allAccessProductId": {
+          "type": "string",
+          "default": "",
+          "description": "Gumroad product_id of the Tabulane All-Access subscription product. Keys from that product also activate Pro."
         }
       }
     }
